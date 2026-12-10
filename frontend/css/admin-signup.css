@@ -1,0 +1,50 @@
+.admin-signup-card {
+  width: min(100%, 520px);
+}
+
+.admin-signup-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 4px;
+}
+
+.admin-signup-field {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.admin-signup-field > label {
+  margin-top: 5px;
+  color: #44546a;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.admin-signup-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 41px;
+  padding: 0 10px 0 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #26374c;
+  font: inherit;
+  font-size: 11px;
+}
+
+.admin-signup-select:invalid {
+  color: #8995a5;
+}
+
+.admin-signup-submit {
+  grid-column: 1 / -1;
+  margin-top: 9px;
+}
+
+@media (max-width: 560px) {
+  .admin-signup-form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="robots" content="noindex">
+  <title>Admin Dashboard | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" data-close-sidebar></div>
+    <main class="main-area">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Dashboard</h1>
+            <p class="muted">A live overview of records stored in the configured EHSA databases.</p>
+          </div>
+          <button class="button button-secondary" id="dashboard-refresh" type="button">
+            <i class="fa-solid fa-rotate"></i> Refresh data
+          </button>
+        </section>
+
+        <div class="dashboard-message hidden" id="dashboard-message" role="status" aria-live="polite"></div>
+        <section class="metrics-grid" aria-label="Database statistics">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon blue"><i class="fa-solid fa-user-graduate"></i></span></div>
+            <p class="metric-label">Total students</p>
+            <div class="metric-value" data-dashboard-stat="totalStudents" aria-live="polite">—</div>
+            <p class="metric-foot">Records in the student database</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon violet"><i class="fa-solid fa-code-branch"></i></span></div>
+            <p class="metric-label">Total branches</p>
+            <div class="metric-value" data-dashboard-stat="totalBranches" aria-live="polite">—</div>
+            <p class="metric-foot">Configured student branches</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon amber"><i class="fa-solid fa-user-clock"></i></span></div>
+            <p class="metric-label">Pending registrations</p>
+            <div class="metric-value" data-dashboard-stat="pendingRegistrations" aria-live="polite">—</div>
+            <p class="metric-foot">Awaiting Main Admin review</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon green"><i class="fa-solid fa-user-check"></i></span></div>
+            <p class="metric-label">Approved students</p>
+            <div class="metric-value" data-dashboard-stat="approvedStudents" aria-live="polite">—</div>
+            <p class="metric-foot">Approved registration records</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon violet"><i class="fa-regular fa-calendar-days"></i></span></div>
+            <p class="metric-label">Examinations</p>
+            <div class="metric-value" data-dashboard-stat="totalExaminations" aria-live="polite">—</div>
+            <p class="metric-foot">Records in the examination database</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon blue"><i class="fa-solid fa-door-open"></i></span></div>
+            <p class="metric-label">Examination rooms</p>
+            <div class="metric-value" data-dashboard-stat="totalRooms" aria-live="polite">—</div>
+            <p class="metric-foot">Records in the room database</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon green"><i class="fa-solid fa-chair"></i></span></div>
+            <p class="metric-label">Assigned seats</p>
+            <div class="metric-value" data-dashboard-stat="assignedSeats" aria-live="polite">—</div>
+            <p class="metric-foot">Persisted seating allocations</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon amber"><i class="fa-solid fa-user-clock"></i></span></div>
+            <p class="metric-label">Pending allocations</p>
+            <div class="metric-value" data-dashboard-stat="pendingAllocations" aria-live="polite">—</div>
+            <p class="metric-foot">Students awaiting compatible branch pairings</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon blue"><i class="fa-solid fa-person-circle-check"></i></span></div>
+            <p class="metric-label">Available seats</p>
+            <div class="metric-value" data-dashboard-stat="availableSeats" aria-live="polite">—</div>
+            <p class="metric-foot">Capacity minus allocated seats</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon amber"><i class="fa-solid fa-user-tie"></i></span></div>
+            <p class="metric-label">Active invigilators</p>
+            <div class="metric-value" data-dashboard-stat="activeInvigilators" aria-live="polite">—</div>
+            <p class="metric-foot">Available duty staff</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon violet"><i class="fa-solid fa-calendar-check"></i></span></div>
+            <p class="metric-label">Upcoming examinations</p>
+            <div class="metric-value" data-dashboard-stat="upcomingExaminations" aria-live="polite">—</div>
+            <p class="metric-foot">Scheduled from today</p>
+          </article>
+        </section>
+
+        <section class="panel" aria-labelledby="dashboard-data-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="dashboard-data-heading">Connected records</h2>
+              <p class="muted">Counts are read from EHSA databases; unavailable services are reported instead of replaced with demo values.</p>
+            </div>
+            <span class="status-pill" id="dashboard-data-status">Loading</span>
+          </div>
+          <p class="muted" id="dashboard-updated">Waiting for the database response…</p>
+        </section>
+        <footer class="page-footer">EHSA <span>·</span> Admin overview <span class="footer-right">Database-backed statistics</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

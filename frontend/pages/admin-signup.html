@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Submit a Co-Admin access request for EHSA">
+  <title>Request Admin Access | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/student.css">
+  <link rel="stylesheet" href="../css/admin-signup.css">
+</head>
+<body class="student-login-page">
+  <main class="student-login-layout">
+    <section class="student-login-brand">
+      <a class="student-brand" href="../index.html" aria-label="EHSA home">
+        <span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>EHSA<small>ADMIN PORTAL</small></span>
+      </a>
+      <div class="student-brand-copy">
+        <p class="student-eyebrow">INSTITUTIONAL ACCESS</p>
+        <h1>Request your<br>admin account.</h1>
+        <p>Every Co-Admin request is reviewed by the institution's Main Admin before access is enabled.</p>
+      </div>
+      <p class="student-brand-foot"><i class="fa-solid fa-shield-halved"></i> This form cannot create a Main Admin account.</p>
+    </section>
+
+    <section class="student-login-main">
+      <div class="student-login-card admin-signup-card">
+        <a class="student-brand student-brand-mobile" href="../index.html" aria-label="EHSA home">
+          <span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span>EHSA<small>ADMIN PORTAL</small></span>
+        </a>
+        <p class="student-eyebrow">CO-ADMIN REQUEST</p>
+        <h2>Request admin access</h2>
+        <p class="student-subtitle">Submit your staff details. Your request stays pending until the Main Admin approves it.</p>
+
+        <div class="student-alert student-alert-error student-hidden" id="admin-signup-message" role="status" aria-live="polite"></div>
+        <div class="student-alert student-alert-info student-hidden" id="admin-signup-success" role="status" aria-live="polite">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Your request was submitted. A Main Admin must approve it before you can sign in.</span>
+        </div>
+        <form class="student-form admin-signup-form" id="admin-signup-form">
+          <div class="admin-signup-field">
+            <label for="admin-full-name">Full name</label>
+            <div class="student-input-wrap"><i class="fa-regular fa-user"></i><input id="admin-full-name" name="fullName" type="text" autocomplete="name" required minlength="2" maxlength="150"></div>
+          </div>
+          <div class="admin-signup-field">
+            <label for="admin-staff-id">Staff ID / Employee ID</label>
+            <div class="student-input-wrap"><i class="fa-solid fa-id-card"></i><input id="admin-staff-id" name="staffId" type="text" autocomplete="off" required maxlength="64" placeholder="e.g. EMP-1042"></div>
+          </div>
+          <div class="admin-signup-field">
+            <label for="admin-designation">Designation</label>
+            <div class="student-input-wrap"><i class="fa-solid fa-briefcase"></i>
+              <select id="admin-designation" name="designation" class="admin-signup-select" required>
+                <option value="" selected disabled>Select designation</option>
+                <option value="Faculty">Faculty</option>
+                <option value="HOD">HOD</option>
+                <option value="Exam Coordinator">Exam Coordinator</option>
+                <option value="Clerk">Clerk</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-signup-field">
+            <label for="admin-signup-email">Official email</label>
+            <div class="student-input-wrap"><i class="fa-regular fa-envelope"></i><input id="admin-signup-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@college.edu"></div>
+          </div>
+          <div class="admin-signup-field">
+            <label for="admin-mobile-number">Mobile number</label>
+            <div class="student-input-wrap"><i class="fa-solid fa-mobile-screen-button"></i><input id="admin-mobile-number" name="mobileNumber" type="tel" autocomplete="tel" required minlength="10" maxlength="20" inputmode="tel" placeholder="+91 98765 43210"></div>
+          </div>
+          <div class="admin-signup-field">
+            <label for="admin-signup-password">Password</label>
+            <div class="student-input-wrap student-password-wrap"><i class="fa-solid fa-lock"></i><input id="admin-signup-password" name="password" type="password" autocomplete="new-password" required maxlength="1024"><button class="student-password-toggle" type="button" aria-label="Show password" data-password-toggle="admin-signup-password"><i class="fa-regular fa-eye"></i></button></div>
+          </div>
+          <div class="admin-signup-field">
+            <label for="admin-confirm-password">Confirm password</label>
+            <div class="student-input-wrap student-password-wrap"><i class="fa-solid fa-lock"></i><input id="admin-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required maxlength="1024"><button class="student-password-toggle" type="button" aria-label="Show password" data-password-toggle="admin-confirm-password"><i class="fa-regular fa-eye"></i></button></div>
+          </div>
+          <button class="student-button student-button-primary student-submit admin-signup-submit" type="submit"><span>Submit request</span><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+
+        <p class="student-muted"><a class="student-link-button" href="admin-login.html">Back to Admin sign in</a> · <a class="student-link-button" href="../index.html">Return to home</a></p>
+        <div class="student-security-note"><i class="fa-solid fa-shield-halved"></i><span>Your password is hashed by the EHSA server. Pending requests cannot sign in.</span></div>
+        <p class="student-login-foot">© 2026 EHSA · Examination Hall Seating Arrangement System</p>
+      </div>
+    </section>
+  </main>
+  <script src="../js/admin-signup.js"></script>
+</body>
+</html>

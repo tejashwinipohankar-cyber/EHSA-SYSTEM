@@ -1,0 +1,60 @@
+:root {
+  --navy: #142d4e;
+  --blue: #2563eb;
+  --ink: #1e293b;
+  --muted: #66758a;
+  --line: #e4eaf1;
+  --canvas: #f5f7fa;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--canvas); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+
+.portal-header { display: flex; height: 74px; align-items: center; justify-content: space-between; padding: 0 max(28px, calc((100% - 1120px) / 2)); border-bottom: 1px solid var(--line); background: #fff; }
+.portal-brand { display: inline-flex; align-items: center; gap: 10px; }
+.portal-brand-mark { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 10px; background: #edf3fa; color: var(--navy); font-size: 17px; }
+.portal-brand strong, .portal-brand small { display: block; }
+.portal-brand strong { color: var(--navy); font-size: 15px; }
+.portal-brand small { margin-top: 2px; color: #7a8798; font-size: 9px; }
+.portal-home-link { display: inline-flex; align-items: center; gap: 8px; color: #5e6d81; font-size: 10px; font-weight: 600; }
+.portal-home-link:hover { color: var(--navy); }
+
+.portal-main { width: min(920px, calc(100% - 48px)); margin: 0 auto; padding: 70px 0 84px; }
+.portal-heading { max-width: 650px; margin: 0 auto 34px; text-align: center; }
+.portal-heading p { margin: 0 0 9px; color: #54749c; font-size: 9px; font-weight: 750; letter-spacing: .14em; }
+.portal-heading h1 { margin: 0; color: var(--navy); font-size: clamp(30px, 5vw, 43px); line-height: 1.15; letter-spacing: -.05em; }
+.portal-heading span { display: block; margin-top: 12px; color: var(--muted); font-size: 11px; }
+
+.portal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.portal-card { display: flex; min-height: 390px; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 9px 30px rgba(20,45,78,.055); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.portal-card:hover { border-color: #cfdbea; box-shadow: 0 17px 38px rgba(20,45,78,.09); transform: translateY(-3px); }
+.portal-card-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 11px; font-size: 19px; }
+.admin-icon { background: #edf3fa; color: #315d8c; }
+.student-icon { background: #edf4ff; color: #3973c9; }
+.portal-card-kicker { margin: 17px 0 5px; color: #8a97a7; font-size: 8px; font-weight: 750; letter-spacing: .12em; }
+.portal-card h2 { margin: 0; color: #273a52; font-size: 20px; letter-spacing: -.035em; }
+.portal-card-description { margin: 8px 0 0; color: #738197; font-size: 10px; line-height: 1.75; }
+.portal-card ul { display: grid; gap: 8px; margin: 18px 0 22px; padding: 0; list-style: none; }
+.portal-card li { display: flex; align-items: flex-start; gap: 8px; color: #596a7f; font-size: 9px; }
+.portal-card li i { margin-top: 2px; color: #269168; font-size: 8px; }
+.portal-card-button { display: flex; min-height: 42px; align-items: center; justify-content: space-between; margin-top: auto; padding: 0 15px; border-radius: 7px; font-size: 10px; font-weight: 700; transition: background .18s ease, transform .18s ease; }
+.portal-card-button:active { transform: translateY(1px); }
+.admin-button { background: var(--navy); color: #fff; }
+.admin-button:hover { background: #1c3d63; }
+.student-button { border: 1px solid #d4e1f4; background: #f4f8ff; color: #225ca7; }
+.student-button:hover { background: #eaf2ff; }
+
+[data-reveal] { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+.portal-grid [data-reveal]:nth-child(2) { transition-delay: .08s; }
+
+@media (max-width: 700px) {
+  .portal-header { height: 68px; padding: 0 18px; }
+  .portal-home-link { font-size: 0; }
+  .portal-home-link i { font-size: 12px; }
+  .portal-main { width: calc(100% - 36px); padding: 48px 0 60px; }
+  .portal-grid { grid-template-columns: 1fr; }
+  .portal-card { min-height: 360px; }
+}

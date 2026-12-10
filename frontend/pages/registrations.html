@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <title>Registration review | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/registration.css">
+</head>
+<body data-page="registrations">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" data-close-sidebar></div>
+    <main class="main-area">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">STUDENT ONBOARDING</p>
+            <h1>Registration review</h1>
+            <p class="muted">Review submissions, verify documents and record a decision.</p>
+            <p class="muted">Student-file imports use each row's Branch value. Filter here to review one branch.</p>
+          </div>
+          <div class="heading-actions">
+            <a class="button button-secondary" href="/pages/students.html">
+              <i class="fa-solid fa-file-arrow-up"></i> Upload student file
+            </a>
+          </div>
+        </section>
+        <div class="registration-admin-note" role="note">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Approval enables the student account. An approval SMS is sent through MSG91 when configured; “Delivered” appears only after a provider delivery receipt.</span>
+        </div>
+        <section class="metrics-grid registration-admin-metrics" aria-label="Registration statistics">
+          <article class="metric-card"><p class="metric-label">Total registrations</p><div class="metric-value" id="registration-total">—</div><p class="metric-foot">Submitted to EHSA</p></article>
+          <article class="metric-card"><p class="metric-label">Pending approval</p><div class="metric-value" id="registration-pending">—</div><p class="metric-foot">Awaiting review</p></article>
+          <article class="metric-card"><p class="metric-label">Approved</p><div class="metric-value" id="registration-approved">—</div><p class="metric-foot">Student accounts enabled</p></article>
+          <article class="metric-card"><p class="metric-label">Needs attention</p><div class="metric-value" id="registration-attention">—</div><p class="metric-foot">Rejected or corrections requested</p></article>
+        </section>
+        <section class="panel data-panel registration-admin-panel">
+          <div class="panel-heading table-toolbar registration-admin-toolbar">
+            <div><h2>Student registrations</h2><p class="muted" id="registration-summary">Loading submissions…</p></div>
+            <div class="registration-admin-filters">
+              <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="registration-search" type="search" placeholder="Search name, ID, roll number or email" autocomplete="off"></label>
+              <select id="registration-filter" aria-label="Filter by registration status">
+                <option value="">All statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="APPROVED">Approved</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="CORRECTION_REQUIRED">Correction required</option>
+              </select>
+              <select id="registration-branch-filter" aria-label="Filter by student branch">
+                <option value="">All branches</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="registration-admin-table">
+              <thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>BRANCH / SEMESTER</th><th>STATUS</th><th>APPROVAL SMS</th><th>ACTION</th></tr></thead>
+              <tbody id="registrations-table"></tbody>
+            </table>
+          </div>
+          <div class="table-empty hidden" id="registrations-empty"><i class="fa-regular fa-folder-open"></i><p>No registrations match this search.</p></div>
+          <div class="student-pagination">
+            <span id="registration-page-label">Page —</span>
+            <div><button class="button button-secondary" id="registration-prev" type="button" disabled>Previous</button><button class="button button-secondary" id="registration-next" type="button" disabled>Next</button></div>
+          </div>
+        </section>
+        <footer class="page-footer">EHSA <span>·</span> Registration data is served by the configured Flask database API <span class="footer-right">Administrative access required</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="../js/app.js"></script>
+  <script src="../js/registrations.js"></script>
+</body>
+</html>

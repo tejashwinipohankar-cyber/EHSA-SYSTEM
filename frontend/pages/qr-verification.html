@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142d4e"><title>QR verification | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="qr-verification"><div class="app-shell"><aside class="sidebar" id="sidebar"></aside><div class="sidebar-scrim" data-close-sidebar></div><main class="main-area"><header class="topbar" id="topbar"></header><div class="page-content">
+  <section class="page-heading"><div><p class="eyebrow">EXAM DAY OPERATIONS</p><h1>QR ticket verification</h1><p class="muted">Verify a published ticket and record the student's attendance.</p></div><a class="button button-secondary" href="attendance.html"><i class="fa-solid fa-clipboard-check"></i> Attendance register</a></section>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Verify a student ticket</h2><p class="muted">Choose the examination before scanning. Tickets are single-use for attendance.</p></div></div>
+    <form id="qr-verification-form" class="filter-form">
+      <label>Examination<select id="qr-exam" required><option value="">Loading examinations…</option></select></label>
+      <label class="qr-token-field">Manual ticket token<input id="qr-token" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="128" placeholder="Paste the token from the ticket" required></label>
+      <button class="button button-primary" type="submit"><i class="fa-solid fa-shield-check"></i> Verify ticket</button>
+    </form>
+    <div class="qr-camera-controls">
+      <button class="button button-secondary" id="qr-camera-start" type="button"><i class="fa-solid fa-camera"></i> Start camera scanner</button>
+      <button class="button button-secondary hidden" id="qr-camera-stop" type="button"><i class="fa-solid fa-stop"></i> Stop camera</button>
+      <p class="muted" id="qr-camera-help">Camera scanning requires a secure connection and a browser with native QR detection. Manual token entry remains available.</p>
+    </div>
+    <div class="qr-video-wrap hidden" id="qr-video-wrap"><video id="qr-video" playsinline muted aria-label="Camera QR scanner"></video></div>
+    <section class="panel qr-result hidden" id="qr-result" aria-live="polite" aria-atomic="true">
+      <h2 id="qr-result-title"></h2><p id="qr-result-message"></p>
+      <dl class="summary-grid hidden" id="qr-result-details">
+        <div><dt>Student</dt><dd id="qr-student"></dd></div><div><dt>Roll number</dt><dd id="qr-roll"></dd></div>
+        <div><dt>Examination</dt><dd id="qr-examination"></dd></div><div><dt>Hall / seat</dt><dd id="qr-seat"></dd></div>
+        <div><dt>Attendance</dt><dd id="qr-attendance"></dd></div>
+      </dl>
+    </section>
+  </section>
+  <footer class="page-footer">EHSA <span>·</span> Examination Hall Seating Arrangement System <span class="footer-right">QR verification and attendance</span></footer>
+</div></main></div><div id="modal-root"></div><div id="toast-root" class="toast-root" aria-live="polite"></div><script src="../js/app.js"></script><script src="../js/qr-verification.js"></script></body></html>

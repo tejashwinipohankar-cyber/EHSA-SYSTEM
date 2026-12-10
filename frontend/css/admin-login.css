@@ -1,0 +1,315 @@
+.admin-login-page {
+  min-height: 100vh;
+  background: #f5f8fd;
+}
+
+.admin-login-page .student-login-layout {
+  min-height: 100vh;
+  grid-template-columns: minmax(320px, .82fr) minmax(460px, 1.18fr);
+  background: #fff;
+}
+
+.admin-login-page .student-login-brand {
+  border-right: 1px solid #e5edf7;
+  background: linear-gradient(150deg, #fff 5%, #f0f6ff 100%);
+  color: #17385f;
+}
+
+.admin-login-page .student-brand {
+  color: #17385f;
+}
+
+.admin-login-page .student-brand small {
+  color: #7185a0;
+}
+
+.admin-login-page .student-brand-mark {
+  border: 0;
+  background: #e6f0ff;
+  color: #2563a8;
+}
+
+.admin-login-page .student-brand-copy {
+  max-width: 470px;
+}
+
+.admin-login-page .student-brand-copy .student-eyebrow {
+  color: #3c72b3;
+}
+
+.admin-login-page .student-brand-copy h1 {
+  color: #193958;
+}
+
+.admin-login-page .student-brand-copy > p:last-child {
+  color: #647a95;
+}
+
+.admin-login-page .student-brand-foot {
+  color: #6b819a;
+}
+
+.admin-login-page .student-brand-foot i {
+  color: #3474b8;
+}
+
+.admin-login-page .student-login-main {
+  padding: clamp(24px, 5vw, 64px);
+  background: #fff;
+}
+
+.admin-login-page .student-login-card {
+  width: min(100%, 430px);
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid #e8eef6;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(27, 62, 102, .09);
+}
+
+.admin-login-page .student-login-card h2 {
+  color: #193958;
+  font-size: 27px;
+  letter-spacing: -.04em;
+}
+
+.admin-login-page .student-subtitle {
+  margin-bottom: 20px;
+  color: #718096;
+}
+
+.admin-login-page #admin-login-message {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.admin-login-page .student-form {
+  gap: 8px;
+}
+
+.admin-login-page .student-form > label {
+  margin-top: 6px;
+  color: #354c67;
+  font-size: 11px;
+}
+
+.admin-login-page .student-input-wrap {
+  min-height: 48px;
+  margin-bottom: 4px;
+  border-color: #d7e2ef;
+  border-radius: 9px;
+  background: #fbfdff;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.admin-login-page .student-input-wrap:hover {
+  border-color: #a9bfd9;
+}
+
+.admin-login-page .student-input-wrap:focus-within {
+  border-color: #4a86c9;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(49, 115, 184, .11);
+}
+
+.admin-login-page .student-input-wrap > i:first-child {
+  width: 43px;
+  color: #6f8bab;
+}
+
+.admin-login-page .student-input-wrap input {
+  min-height: 46px;
+  color: #203954;
+  font-size: 12px;
+}
+
+.admin-login-page .student-password-toggle {
+  width: 43px;
+  color: #6f8299;
+}
+
+.admin-login-page .student-login-options {
+  margin: 6px 0 13px;
+}
+
+.admin-login-page .student-check,
+.admin-login-page .student-link-button {
+  font-size: 10px;
+}
+
+.admin-login-page .student-submit {
+  min-height: 46px;
+  border-radius: 9px;
+  background: #2369ad;
+  box-shadow: 0 6px 14px rgba(35, 105, 173, .18);
+  font-size: 11px;
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.admin-login-page .student-submit:hover {
+  transform: translateY(-1px);
+  background: #185b9e;
+  box-shadow: 0 9px 18px rgba(35, 105, 173, .23);
+}
+
+.admin-login-page .student-submit:active {
+  transform: translateY(0);
+}
+
+.admin-login-spinner {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: admin-login-spin .7s linear infinite;
+}
+
+@keyframes admin-login-spin {
+  to { transform: rotate(360deg); }
+}
+
+.admin-login-page .admin-registration {
+  margin: 0 0 12px;
+  font-size: 10px;
+}
+
+.admin-login-page .admin-registration .student-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #dce8f5;
+  border-radius: 7px;
+  background: #f7faff;
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.admin-login-page .admin-registration .student-link-button:hover {
+  transform: translateY(-1px);
+  border-color: #b8cde4;
+  background: #eef5fd;
+}
+
+.admin-login-page .student-security-note {
+  margin-top: 17px;
+  border-color: #dce9f7;
+  background: #f6faff;
+  font-size: 10px;
+}
+
+.admin-login-page .student-muted {
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.admin-login-page .admin-login-navigation {
+  margin-top: 19px;
+  padding-top: 17px;
+  border-top: 1px solid #e9eef5;
+}
+
+.admin-login-page .admin-back-home {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #c9dbee;
+  border-radius: 8px;
+  background: #f1f7fe;
+  color: #205f9d;
+  font-size: 11px;
+  font-weight: 650;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.admin-login-page .admin-back-home:hover {
+  transform: translateY(-1px);
+  border-color: #94b5d8;
+  background: #e8f2fd;
+  box-shadow: 0 5px 12px rgba(36, 100, 160, .1);
+}
+
+.admin-login-page .admin-back-home:focus-visible,
+.admin-login-page .student-button:focus-visible,
+.admin-login-page .student-link-button:focus-visible,
+.admin-login-page .student-password-toggle:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .35);
+  outline-offset: 3px;
+}
+
+.admin-login-page .admin-login-footer {
+  display: grid;
+  gap: 4px;
+  margin-top: 15px;
+  color: #8492a4;
+  font-size: 9px;
+  text-align: center;
+}
+
+.admin-login-page #admin-server-status {
+  border-color: #e9caca;
+  background: #fff7f6;
+  color: #8d3c3b;
+}
+
+.admin-login-page #admin-server-status.student-alert-info {
+  border-color: #d5e4f5;
+  background: #f4f8fe;
+  color: #405f80;
+}
+
+@media (max-width: 760px) {
+  .admin-login-page .student-login-layout {
+    grid-template-columns: minmax(0, .8fr) minmax(390px, 1.2fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-login-page {
+    background: #f4f7fc;
+  }
+
+  .admin-login-page .student-login-layout {
+    grid-template-columns: 1fr;
+    background: transparent;
+  }
+
+  .admin-login-page .student-login-main {
+    min-height: 100vh;
+    padding: 22px 16px;
+  }
+
+  .admin-login-page .student-login-card {
+    width: min(100%, 460px);
+    padding: 24px 21px;
+    border-radius: 13px;
+  }
+
+  .admin-login-page .student-brand-mobile {
+    margin-bottom: 23px;
+  }
+
+  .admin-login-page .student-login-card h2 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-login-page *,
+  .admin-login-page *::before,
+  .admin-login-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .admin-login-spinner {
+    animation: none;
+  }
+}

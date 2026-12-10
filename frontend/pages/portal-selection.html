@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Choose the EHSA administrator or student portal">
+  <title>Choose a portal | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body class="portal-page">
+  <header class="portal-header">
+    <a class="portal-brand" href="../index.html" aria-label="Return to EHSA homepage">
+      <span class="portal-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span><strong>EHSA</strong><small>Examination Management System</small></span>
+    </a>
+    <a class="portal-home-link" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to homepage</a>
+  </header>
+
+  <main class="portal-main">
+    <div class="portal-heading" data-reveal>
+      <p>SELECT YOUR PORTAL</p>
+      <h1>How would you like to use EHSA?</h1>
+      <span>Choose the access area designed for your role.</span>
+    </div>
+
+    <div class="portal-grid">
+      <article class="portal-card" data-reveal>
+        <span class="portal-card-icon admin-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <p class="portal-card-kicker">ADMINISTRATION</p>
+        <h2>Admin Portal</h2>
+        <p class="portal-card-description">Manage students, examinations, rooms, seating plans and examination reports from one workspace.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Student and examination management</li>
+          <li><i class="fa-solid fa-check"></i> Room and seating allocation</li>
+          <li><i class="fa-solid fa-check"></i> Reports and QR verification</li>
+        </ul>
+        <a class="portal-card-button admin-button" href="admin-login.html">Admin Login <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="portal-card" data-reveal>
+        <span class="portal-card-icon student-icon"><i class="fa-solid fa-user-graduate"></i></span>
+        <p class="portal-card-kicker">STUDENT ACCESS</p>
+        <h2>Student Portal</h2>
+        <p class="portal-card-description">View your examination schedule, assigned hall and seat, hall ticket and personal QR identity.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Personal examination schedule</li>
+          <li><i class="fa-solid fa-check"></i> Hall and seat information</li>
+          <li><i class="fa-solid fa-check"></i> Digital hall ticket and QR</li>
+        </ul>
+        <a class="portal-card-button student-button" href="student-login.html">Student Login <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+    </div>
+  </main>
+</body>
+<script src="../js/portal.js"></script>
+</html>

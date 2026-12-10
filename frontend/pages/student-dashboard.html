@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Your EHSA student examination dashboard">
+  <title>Student dashboard | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body class="student-app" data-student-page="dashboard">
+  <div class="student-shell">
+    <aside class="student-sidebar" id="student-sidebar">
+      <a class="student-brand" href="student-dashboard.html"><span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span>EHSA<small>STUDENT PORTAL</small></span></a>
+      <div class="student-nav-caption">MY CAMPUS</div>
+      <nav class="student-nav" aria-label="Student navigation">
+        <a class="student-nav-link active" href="student-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+        <a class="student-nav-link" href="#notices"><i class="fa-solid fa-bullhorn"></i><span>Notices</span></a>
+        <a class="student-nav-link" href="#examinations"><i class="fa-regular fa-calendar-days"></i><span>Examinations</span></a>
+        <a class="student-nav-link" href="#my-seating"><i class="fa-solid fa-chair"></i><span>My seating</span></a>
+        <a class="student-nav-link" href="#profile"><i class="fa-regular fa-id-badge"></i><span>My profile</span></a>
+      </nav>
+      <div class="student-sidebar-bottom">
+        <div class="student-sidebar-note"><i class="fa-solid fa-circle-info"></i><span>Check your seating details and hall ticket before exam day.</span></div>
+        <button class="student-nav-link student-logout" type="button" data-student-logout><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sign out</span></button>
+      </div>
+    </aside>
+    <button class="student-sidebar-scrim" type="button" data-sidebar-close aria-label="Close navigation"></button>
+
+    <main class="student-main">
+      <header class="student-topbar">
+        <div class="student-topbar-left">
+          <button class="student-icon-button student-menu-button" type="button" data-sidebar-toggle aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+          <div class="student-breadcrumb">Student portal <span>/</span> <strong>Overview</strong></div>
+        </div>
+        <div class="student-topbar-right"><span class="student-current-date" data-current-date></span><span class="student-topbar-rule"></span><span class="student-topbar-label"><i class="fa-solid fa-lock"></i> Private student account</span></div>
+      </header>
+
+      <div class="student-content">
+        <div class="student-alert student-alert-info student-hidden" id="student-page-alert" role="status"></div>
+        <section class="student-welcome">
+          <div><p class="student-eyebrow">STUDENT DASHBOARD</p><h1>Welcome back<span data-student-first-name></span></h1><p class="student-muted">Your academic and examination information at a glance.</p></div>
+          <a class="student-button student-button-primary" href="#examinations" id="open-hall-ticket"><i class="fa-regular fa-calendar-days"></i> View examinations</a>
+        </section>
+
+        <section class="student-section" id="notices">
+          <div class="student-section-heading"><div><p class="student-eyebrow">CAMPUS UPDATES</p><h2>Published notices</h2><p class="student-muted">Updates shared by your examination office.</p></div></div>
+          <div class="student-notice-list" id="student-notice-list"><div class="student-panel student-loading"><span class="student-spinner"></span>Loading published notices…</div></div>
+        </section>
+
+        <section class="student-profile-card" id="profile" aria-labelledby="student-profile-name">
+          <div class="student-profile-cover"></div>
+          <div class="student-profile-body">
+            <div class="student-profile-photo-wrap"><img class="student-profile-photo student-hidden" id="student-photo" alt="Student profile photograph"><span class="student-profile-placeholder" id="student-photo-placeholder"><i class="fa-solid fa-user"></i></span></div>
+            <div class="student-profile-main">
+              <div class="student-profile-heading"><div><p class="student-eyebrow">STUDENT PROFILE</p><h2 id="student-profile-name">Loading profile…</h2><p class="student-profile-roll" id="student-profile-roll"></p></div><span class="student-status-badge" id="student-status"></span></div>
+              <div class="student-profile-details">
+                <div><span>Student ID</span><strong id="student-id">—</strong></div>
+                <div><span>Branch</span><strong id="student-branch">—</strong></div>
+                <div><span>Semester</span><strong id="student-semester">—</strong></div>
+                <div><span>Academic year</span><strong id="student-academic-year">—</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="student-section" id="examinations">
+          <div class="student-section-heading"><div><p class="student-eyebrow">YOUR ACADEMIC CALENDAR</p><h2>Upcoming examinations</h2><p class="student-muted">Examinations assigned to your authenticated student account.</p></div><span class="student-count-chip" id="exam-count">— examinations</span></div>
+          <div class="student-exam-grid" id="student-exam-list"><div class="student-panel student-loading"><span class="student-spinner"></span>Loading your examinations…</div></div>
+        </section>
+
+        <section class="student-section" id="my-seating">
+          <div class="student-section-heading"><div><p class="student-eyebrow">EXAM-DAY INFORMATION</p><h2>My seating arrangement</h2><p class="student-muted">Seat details are retrieved for your account and each examination.</p></div></div>
+          <div class="student-seating-grid" id="student-seating-list"><div class="student-panel student-loading"><span class="student-spinner"></span>Checking published seating…</div></div>
+        </section>
+
+        <footer class="student-footer"><span>EHSA <i>·</i> Student portal</span><span>Private to your signed-in account</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="student-toast-region" id="student-toast-region" aria-live="polite"></div>
+  <script src="../js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="EHSA brings examination scheduling, student records, and hall seating together in one organized university platform.">
+  <title>EHSA | Exam Hall Seating Arrangement System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/seat-lookup.css">
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="home-header" id="home">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="EHSA home">
+        <span class="brand-symbol"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="brand-copy"><strong>EHSA</strong><small>Examination Management System</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#how-it-works">How It Works</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <div class="login-menu">
+          <button class="button button-login" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="login-dropdown" data-login-toggle>
+            Login <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="login-dropdown" id="login-dropdown" data-login-dropdown hidden>
+            <a href="pages/admin-login.html">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span><strong>Admin Login</strong><small>Examination administration</small></span>
+            </a>
+            <a href="pages/student-login.html">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span><strong>Student Login</strong><small>Personal exam information</small></span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <div class="hero-inner content-width">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span></span> EXAMINATION MANAGEMENT, REDEFINED</p>
+          <h1>Smarter Examinations. <em>Seamless Management.</em></h1>
+          <p class="hero-description">EHSA is a centralized digital examination management platform designed to simplify student records, examination scheduling, automated seating arrangements and QR-based verification.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#features">Explore Platform <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="button button-outline" href="#about">Learn More</a>
+          </div>
+          <div class="hero-assurance"><span><i class="fa-solid fa-check"></i> One organized workspace</span><span><i class="fa-solid fa-check"></i> Clear exam-day information</span></div>
+        </div>
+
+        <figure class="product-illustration exam-hall-visual" aria-label="Students in a college examination hall" data-reveal>
+          <div class="exam-hall-frame">
+            <img src="assets/images/exam-hall.jpg" alt="Students taking an examination in an organized college hall">
+            <div class="exam-hall-overlay">
+              <span class="exam-hall-status"><i class="fa-solid fa-circle-check"></i> Examination hall</span>
+              <div class="exam-hall-caption">
+                <strong>Organized spaces. Clear seating.</strong>
+                <small>One dependable exam-day workspace</small>
+              </div>
+            </div>
+          </div>
+          <div class="illustration-note"><span class="note-icon"><i class="fa-solid fa-check"></i></span><span><strong>Clear from schedule to seat</strong><small>One connected exam workflow</small></span></div>
+          <figcaption>College examination hall</figcaption>
+        </figure>
+      </div>
+      <div class="hero-bottom-rule" aria-hidden="true"></div>
+    </section>
+
+    <section class="seat-lookup-section" id="seat-lookup" aria-labelledby="seat-lookup-title">
+      <div class="content-width">
+        <div class="seat-lookup-heading">
+          <p class="eyebrow">YOUR EXAM DAY DETAILS</p>
+          <h2 id="seat-lookup-title">Find Your Exam Hall &amp; Seat</h2>
+          <p>Enter your Roll Number and Date of Birth to find your examination details.</p>
+        </div>
+        <div class="seat-lookup-panel">
+          <form class="seat-lookup-form" id="seat-lookup-form">
+            <div class="seat-lookup-field">
+              <label for="seat-lookup-roll-number">Roll Number</label>
+              <div class="seat-lookup-input">
+                <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+                <input id="seat-lookup-roll-number" name="rollNumber" type="text"
+                  autocomplete="off" autocapitalize="characters" minlength="2" maxlength="64" required>
+              </div>
+            </div>
+            <div class="seat-lookup-field">
+              <label for="seat-lookup-date-of-birth">Date of Birth</label>
+              <div class="seat-lookup-input">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                <input id="seat-lookup-date-of-birth" name="dateOfBirth" type="date" required>
+              </div>
+            </div>
+            <button class="seat-lookup-submit" type="submit">
+              <span data-seat-lookup-button-label>Get My Exam Details</span>
+              <span class="seat-lookup-spinner" aria-hidden="true" hidden></span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </form>
+        </div>
+        <p class="seat-lookup-message" id="seat-lookup-message" role="status" aria-live="polite" hidden></p>
+        <div class="seat-lookup-results" id="seat-lookup-results" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section class="features-section section-space" id="features">
+      <div class="content-width">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">ONE PLATFORM, LESS FRICTION</p>
+          <h2>Everything exam teams need to stay in sync.</h2>
+          <p>Bring essential examination workflows together with clear, consistent tools.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal><span class="feature-icon feature-blue"><i class="fa-solid fa-user-group"></i></span><h3>Student Management</h3><p>Keep student records organized and easy to reference throughout the examination cycle.</p></article>
+          <article class="feature-card" data-reveal><span class="feature-icon feature-violet"><i class="fa-regular fa-calendar-days"></i></span><h3>Examination Scheduling</h3><p>Coordinate examination dates, subjects and schedules in one central workspace.</p></article>
+          <article class="feature-card" data-reveal><span class="feature-icon feature-green"><i class="fa-solid fa-table-cells-large"></i></span><h3>Smart Seat Allocation</h3><p>Plan room-wise seating arrangements and make hall and seat details easy to find.</p></article>
+          <article class="feature-card" data-reveal><span class="feature-icon feature-amber"><i class="fa-solid fa-qrcode"></i></span><h3>QR-Based Verification</h3><p>Use secure QR identity checks to support reliable examination verification.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section section-space" id="how-it-works">
+      <div class="content-width">
+        <div class="section-heading centered" data-reveal>
+          <p class="eyebrow">A CLEARER EXAM-DAY JOURNEY</p>
+          <h2>From student records to assigned seats.</h2>
+          <p>A straightforward workflow helps everyone know what happens next.</p>
+        </div>
+        <ol class="process-grid">
+          <li class="process-step" data-reveal><span class="step-number">01</span><span class="step-icon"><i class="fa-solid fa-user-plus"></i></span><h3>Student Records</h3><p>Maintain accurate student profiles and examination eligibility.</p></li>
+          <li class="process-step" data-reveal><span class="step-number">02</span><span class="step-icon"><i class="fa-regular fa-calendar-plus"></i></span><h3>Examination Setup</h3><p>Create examinations, subjects, rooms and schedules.</p></li>
+          <li class="process-step" data-reveal><span class="step-number">03</span><span class="step-icon"><i class="fa-solid fa-table-cells-large"></i></span><h3>Automatic Seating Allocation</h3><p>Generate room-wise student seating with controlled capacity.</p></li>
+          <li class="process-step" data-reveal><span class="step-number">04</span><span class="step-icon"><i class="fa-solid fa-qrcode"></i></span><h3>QR-Based Verification</h3><p>Verify student identity and examination details securely.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about-section section-space" id="about">
+      <div class="content-width about-layout">
+        <div class="about-copy" data-reveal>
+          <p class="eyebrow">BUILT FOR A MORE ORGANIZED CAMPUS</p>
+          <h2>About EHSA</h2>
+          <p>EHSA (Exam Hall Seating Arrangement System) is designed to make college examination management more organized, efficient and accessible.</p>
+          <p>By bringing student records, examination schedules, room planning and seating information into a connected experience, EHSA helps examination teams coordinate with confidence and gives students a clearer view of their exam-day details.</p>
+          <a class="inline-link" href="pages/portal-selection.html">Explore the platform <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="about-aside" data-reveal>
+          <div class="about-aside-top"><span class="about-mark"><i class="fa-solid fa-building-columns"></i></span><span class="eyebrow">A BETTER WAY TO COORDINATE</span></div>
+          <h3>One shared view of the examination journey.</h3>
+          <div class="about-values">
+            <div><span><i class="fa-solid fa-list-check"></i></span><p><strong>Organized</strong><small>Important details, together.</small></p></div>
+            <div><span><i class="fa-solid fa-arrows-left-right-to-line"></i></span><p><strong>Coordinated</strong><small>Teams aligned around a workflow.</small></p></div>
+            <div><span><i class="fa-solid fa-compass"></i></span><p><strong>Accessible</strong><small>Clear information for students.</small></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="content-width contact-inner" data-reveal>
+        <div><p class="eyebrow">HERE TO HELP</p><h2>Need access or support?</h2><p>Contact your institution’s examination office for portal access, account help or examination information.</p></div>
+        <a class="button contact-button" href="#home">Back to home <i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer" id="privacy">
+    <div class="content-width">
+      <div class="footer-main">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="#home"><span class="brand-symbol"><i class="fa-solid fa-graduation-cap"></i></span><span class="brand-copy"><strong>EHSA</strong><small>Exam Hall Seating Arrangement System</small></span></a>
+          <p>A more organized examination experience for colleges and their students.</p>
+        </div>
+        <div class="footer-links">
+          <div><strong>Explore</strong><a href="#about">About</a><a href="#features">Features</a><a href="#how-it-works">How it works</a></div>
+          <div><strong>Platform</strong><a href="pages/portal-selection.html">Portals</a><a href="#contact">Help &amp; Support</a></div>
+          <div><strong>Contact</strong><a href="#contact">Examination office</a><a href="#privacy">Privacy Policy</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 EHSA · Exam Hall Seating Arrangement System</span><span>Privacy and account access are managed by your institution.</span></div>
+    </div>
+  </footer>
+  <script src="js/home.js"></script>
+  <script src="js/seat-lookup.js"></script>
+</body>
+</html>

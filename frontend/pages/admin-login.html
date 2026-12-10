@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Secure EHSA examination administrator sign in">
+  <title>Admin sign in | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/student.css">
+  <link rel="stylesheet" href="../css/admin-login.css">
+</head>
+<body class="student-login-page admin-login-page" data-admin-login>
+  <main class="student-login-layout">
+    <section class="student-login-brand">
+      <a class="student-brand" href="../index.html" aria-label="EHSA home">
+        <span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>EHSA<small>ADMIN PORTAL</small></span>
+      </a>
+      <div class="student-brand-copy">
+        <p class="student-eyebrow">EXAMINATION MANAGEMENT</p>
+        <h1>Every detail.<br>In the right place.</h1>
+        <p>Access examination operations, student records, rooms and seating plans through your institution.</p>
+      </div>
+      <p class="student-brand-foot"><i class="fa-solid fa-shield-halved"></i> Administrator access is managed by your institution.</p>
+    </section>
+
+    <section class="student-login-main">
+      <div class="student-login-card">
+        <a class="student-brand student-brand-mobile" href="../index.html" aria-label="EHSA home">
+          <span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span>EHSA<small>ADMIN PORTAL</small></span>
+        </a>
+        <p class="student-eyebrow">ADMINISTRATOR ACCESS</p>
+        <h2 id="admin-form-title">Sign in to EHSA</h2>
+        <p class="student-subtitle">Use the administrator credentials issued by your institution.</p>
+
+        <div class="student-alert student-alert-error student-hidden" id="admin-login-message" role="status" aria-live="polite"></div>
+        <p class="admin-registration"><a class="student-link-button" href="admin-signup.html">Request Co-Admin access</a></p>
+        <form class="student-form" id="admin-login-form">
+          <label for="admin-email">Email address</label>
+          <div class="student-input-wrap"><i class="fa-regular fa-envelope"></i><input id="admin-email" name="email" type="email" autocomplete="username" placeholder="you@university.edu" required maxlength="254"></div>
+
+          <label for="admin-password">Password</label>
+          <div class="student-input-wrap student-password-wrap"><i class="fa-solid fa-lock"></i><input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="student-password-toggle" type="button" aria-label="Show password" data-admin-password-toggle><i class="fa-regular fa-eye"></i></button></div>
+
+          <div class="student-login-options"><label class="student-check"><input type="checkbox" name="remember"> Keep me signed in</label><button class="student-link-button" type="button" data-admin-forgot-open>Forgot password?</button></div>
+          <button class="student-button student-button-primary student-submit" type="submit"><span>Sign in securely</span><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+
+        <form class="student-form student-forgot-form student-hidden" id="admin-forgot-form">
+          <p class="student-forgot-copy">Enter your administrator email. If it is registered, your institution will provide password-reset instructions.</p>
+          <label for="admin-forgot-email">Email address</label>
+          <div class="student-input-wrap"><i class="fa-regular fa-envelope"></i><input id="admin-forgot-email" name="email" type="email" autocomplete="email" placeholder="you@university.edu" required maxlength="254"></div>
+          <div class="student-forgot-actions"><button class="student-button student-button-quiet" type="button" data-admin-forgot-cancel>Back to sign in</button><button class="student-button student-button-primary" type="submit">Request instructions</button></div>
+        </form>
+
+        <nav class="admin-login-navigation" aria-label="Login page navigation">
+          <a class="admin-back-home" href="../index.html"><i class="fa-solid fa-arrow-left"></i><span>Back to Home</span></a>
+        </nav>
+        <footer class="admin-login-footer">
+          <span>EHSA – Exam Hall Seating Arrangement System</span>
+          <span>© 2026 All Rights Reserved.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <script src="../js/admin-login.js"></script>
+</body>
+</html>

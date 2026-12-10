@@ -1,0 +1,22 @@
+{
+  "name": "ehsa-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EHSA frontend with first-party administrator and Flask student authentication",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "student-api": "python -m backend.app",
+    "admin:create": "node backend/create-admin.js",
+    "admin:add": "node backend/create-admin.js --add",
+    "admin:reset": "node backend/reset-admin-password.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4"
+  }
+}

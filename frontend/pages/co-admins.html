@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="robots" content="noindex">
+  <title>Co-Admin Management | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="co-admins">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" data-close-sidebar></div>
+    <main class="main-area">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">ACCESS CONTROL</p>
+            <h1>Co-Admin management</h1>
+            <p class="muted">Review requests and grant only the modules each Co-Admin needs.</p>
+          </div>
+          <button class="button button-secondary" id="co-admin-refresh" type="button">
+            <i class="fa-solid fa-rotate"></i> Refresh
+          </button>
+        </section>
+
+        <section class="panel data-panel">
+          <div class="panel-heading table-toolbar">
+            <div>
+              <h2>Admin accounts and requests</h2>
+              <p class="muted" id="co-admin-summary">Loading accounts…</p>
+            </div>
+            <label class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="co-admin-search" type="search" placeholder="Search name, Staff ID or email" autocomplete="off">
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table class="co-admin-table">
+              <thead>
+                <tr><th>CO-ADMIN</th><th>STATUS</th><th>MODULE ACCESS</th><th>ACTIONS</th></tr>
+              </thead>
+              <tbody id="co-admins-table"></tbody>
+            </table>
+          </div>
+          <div class="table-empty hidden" id="co-admins-empty">
+            <i class="fa-regular fa-folder-open"></i>
+            <p>No Co-Admin requests or accounts match this search.</p>
+          </div>
+        </section>
+        <p class="co-admin-security-note"><i class="fa-solid fa-shield-halved"></i> Only the Main Admin can approve requests, assign modules, suspend accounts, or remove Co-Admins.</p>
+        <footer class="page-footer">EHSA <span>·</span> Co-Admin access control <span class="footer-right">Changes are recorded in the admin audit log</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="../js/app.js"></script>
+  <script src="../js/co-admins.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142d4e"><title>Attendance register | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="attendance"><div class="app-shell"><aside class="sidebar" id="sidebar"></aside><div class="sidebar-scrim" data-close-sidebar></div><main class="main-area"><header class="topbar" id="topbar"></header><div class="page-content">
+  <section class="page-heading"><div><p class="eyebrow">EXAM DAY OPERATIONS</p><h1>Attendance register</h1><p class="muted">Review published seat allocations, mark attendance, and export an examination register.</p></div><a class="button button-secondary" href="qr-verification.html"><i class="fa-solid fa-qrcode"></i> Verify QR ticket</a></section>
+  <section class="panel">
+    <div class="filter-form attendance-filters">
+      <label>Examination<select id="attendance-exam" required><option value="">Loading examinations…</option></select></label>
+      <label>Find student<input id="attendance-search" type="search" placeholder="Name, student ID, or roll number"></label>
+      <button class="button button-secondary" id="attendance-export" type="button"><i class="fa-solid fa-download"></i> Export CSV</button>
+    </div>
+    <div class="summary-grid attendance-summary">
+      <div><span>Allocated students</span><strong id="attendance-total">—</strong></div>
+      <div><span>Present</span><strong id="attendance-present">—</strong></div>
+      <div><span>Absent</span><strong id="attendance-absent">—</strong></div>
+      <div><span>Not marked</span><strong id="attendance-not-marked">—</strong></div>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>STUDENT</th><th>DEPARTMENT / SEMESTER</th><th>HALL / SEAT</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="attendance-table"><tr><td colspan="5">Select a published examination.</td></tr></tbody></table>
+    </div>
+  </section>
+  <footer class="page-footer">EHSA <span>·</span> Examination Hall Seating Arrangement System <span class="footer-right">Database-backed attendance records</span></footer>
+</div></main></div><div id="modal-root"></div><div id="toast-root" class="toast-root" aria-live="polite"></div><script src="../js/app.js"></script><script src="../js/attendance.js"></script></body></html>

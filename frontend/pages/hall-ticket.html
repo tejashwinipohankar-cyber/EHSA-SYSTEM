@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Your EHSA examination hall ticket">
+  <title>Hall ticket | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body class="student-app" data-student-page="ticket">
+  <div class="student-shell">
+    <aside class="student-sidebar" id="student-sidebar">
+      <a class="student-brand" href="student-dashboard.html"><span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span>EHSA<small>STUDENT PORTAL</small></span></a>
+      <div class="student-nav-caption">MY CAMPUS</div>
+      <nav class="student-nav" aria-label="Student navigation">
+        <a class="student-nav-link" href="student-dashboard.html"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+        <a class="student-nav-link" href="student-dashboard.html#examinations"><i class="fa-regular fa-calendar-days"></i><span>Examinations</span></a>
+        <a class="student-nav-link" href="student-dashboard.html#my-seating"><i class="fa-solid fa-chair"></i><span>My seating</span></a>
+        <a class="student-nav-link active" href="hall-ticket.html"><i class="fa-regular fa-address-card"></i><span>Hall ticket</span></a>
+      </nav>
+      <div class="student-sidebar-bottom"><div class="student-sidebar-note"><i class="fa-solid fa-circle-info"></i><span>Carry a valid college identity card with your hall ticket.</span></div><button class="student-nav-link student-logout" type="button" data-student-logout><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sign out</span></button></div>
+    </aside>
+    <button class="student-sidebar-scrim" type="button" data-sidebar-close aria-label="Close navigation"></button>
+
+    <main class="student-main">
+      <header class="student-topbar"><div class="student-topbar-left"><button class="student-icon-button student-menu-button" type="button" data-sidebar-toggle aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div class="student-breadcrumb"><a href="student-dashboard.html">Student portal</a> <span>/</span> <strong>Hall ticket</strong></div></div><div class="student-topbar-right"><span class="student-topbar-label"><i class="fa-solid fa-lock"></i> Private student account</span></div></header>
+      <div class="student-content">
+        <div class="student-alert student-alert-info student-hidden" id="ticket-page-alert" role="status"></div>
+        <section class="student-welcome student-ticket-heading"><div><p class="student-eyebrow">EXAMINATION DOCUMENT</p><h1>Hall ticket</h1><p class="student-muted">Your official examination entry document.</p></div><div class="student-ticket-actions"><button class="student-button student-button-secondary" type="button" data-ticket-print disabled><i class="fa-solid fa-print"></i> Print</button><button class="student-button student-button-primary" type="button" data-ticket-download disabled><i class="fa-solid fa-download"></i> Download PDF</button></div></section>
+
+        <div class="student-ticket-state student-panel" id="ticket-loading"><span class="student-spinner"></span><span>Checking hall ticket availability…</span></div>
+        <div class="student-ticket-state student-panel student-hidden" id="ticket-unavailable"><span class="student-ticket-state-icon"><i class="fa-regular fa-file-lines"></i></span><h2>Hall Ticket Not Available Yet</h2><p>Your institution has not generated a hall ticket for this examination, or the requested examination is not available on your account.</p><a class="student-button student-button-secondary" href="student-dashboard.html"><i class="fa-solid fa-arrow-left"></i> Return to dashboard</a></div>
+        <div class="student-ticket-state student-panel student-hidden" id="ticket-error"><span class="student-ticket-state-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><h2>Hall ticket could not be loaded</h2><p id="ticket-error-message">Please try again later.</p><button class="student-button student-button-secondary" type="button" data-ticket-retry><i class="fa-solid fa-rotate-right"></i> Try again</button></div>
+
+        <article class="hall-ticket student-hidden" id="hall-ticket">
+          <header class="hall-ticket-header">
+            <div class="hall-ticket-institution"><img class="hall-ticket-logo student-hidden" id="ticket-college-logo" alt="College logo"><span class="hall-ticket-logo-placeholder" id="ticket-logo-placeholder"><i class="fa-solid fa-building-columns"></i></span><div><p class="student-eyebrow">EXAMINATION ADMIT CARD</p><h2 id="ticket-college-name">Institution</h2><p>Examination Hall Seating Arrangement System</p></div></div>
+            <div class="hall-ticket-stamp"><i class="fa-solid fa-circle-check"></i><span>HALL TICKET</span><small id="ticket-academic-year"></small></div>
+          </header>
+          <div class="hall-ticket-rule"></div>
+          <section class="hall-ticket-student">
+            <div class="hall-ticket-photo-wrap"><img class="hall-ticket-photo student-hidden" id="ticket-student-photo" alt="Student photograph"><span class="hall-ticket-photo-placeholder" id="ticket-photo-placeholder"><i class="fa-solid fa-user"></i></span></div>
+            <div class="hall-ticket-student-details"><p class="student-eyebrow">CANDIDATE DETAILS</p><h3 id="ticket-student-name"></h3><div class="hall-ticket-identity"><div><span>Roll number</span><strong id="ticket-roll-number"></strong></div><div><span>Student ID</span><strong id="ticket-student-id"></strong></div><div><span>Branch</span><strong id="ticket-branch"></strong></div><div><span>Semester</span><strong id="ticket-semester"></strong></div></div></div>
+            <div class="hall-ticket-qr"><img class="student-hidden" id="ticket-qr-image" alt="Hall ticket verification QR code"><span class="hall-ticket-qr-placeholder" id="ticket-qr-placeholder"><i class="fa-solid fa-qrcode"></i></span><small id="ticket-verification-code">Verified by institution</small></div>
+          </section>
+          <section class="hall-ticket-exam">
+            <div class="hall-ticket-section-title"><i class="fa-regular fa-calendar-check"></i> Examination details</div>
+            <h3 id="ticket-exam-name"></h3>
+            <div class="hall-ticket-exam-grid">
+              <div><span>Subject</span><strong id="ticket-subject"></strong></div>
+              <div><span>Subject code</span><strong id="ticket-subject-code"></strong></div>
+              <div><span>Examination date</span><strong id="ticket-exam-date"></strong></div>
+              <div><span>Examination time</span><strong id="ticket-exam-time"></strong></div>
+              <div><span>Reporting time</span><strong id="ticket-reporting-time"></strong></div>
+              <div><span>Academic year</span><strong id="ticket-year"></strong></div>
+            </div>
+          </section>
+          <section class="hall-ticket-seat">
+            <div class="hall-ticket-section-title"><i class="fa-solid fa-chair"></i> Examination seating</div>
+            <div class="hall-ticket-seat-grid">
+              <div><span>Examination hall</span><strong id="ticket-room"></strong></div>
+              <div><span>Building</span><strong id="ticket-building"></strong></div>
+              <div><span>Floor</span><strong id="ticket-floor"></strong></div>
+              <div class="hall-ticket-seat-number"><span>Seat number</span><strong id="ticket-seat-number"></strong></div>
+            </div>
+          </section>
+          <section class="hall-ticket-instructions"><div class="hall-ticket-section-title"><i class="fa-solid fa-list-check"></i> Examination instructions</div><ol id="ticket-instructions"></ol></section>
+          <footer class="hall-ticket-footer"><span><i class="fa-solid fa-shield-halved"></i> Verify this document using the institution’s official process.</span><span id="ticket-generated-at"></span></footer>
+        </article>
+        <footer class="student-footer no-print"><span>EHSA <i>·</i> Student portal</span><a href="student-dashboard.html">Back to dashboard</a></footer>
+      </div>
+    </main>
+  </div>
+  <div class="student-toast-region" id="student-toast-region" aria-live="polite"></div>
+  <script src="../js/student.js"></script>
+  <script src="../js/hall-ticket.js"></script>
+</body>
+</html>

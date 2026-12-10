@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam Notices | EHSA</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body data-page="notices">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside><div class="sidebar-scrim" data-close-sidebar></div>
+    <main class="main-area"><header class="topbar" id="topbar"></header>
+      <div class="page-content">
+        <section class="page-heading"><div><p class="eyebrow">COMMUNICATION</p><h1>Examination notices</h1><p class="muted">Create, edit and publish student instructions.</p></div><button class="button button-primary" type="button" id="notice-create"><i class="fa-solid fa-plus"></i> Create notice</button></section>
+        <section class="panel data-panel"><div class="panel-heading"><div><h2>Published and draft notices</h2><p class="muted" id="notice-summary">Loading notices…</p></div></div><div class="table-wrap"><table><thead><tr><th>NOTICE</th><th>CATEGORY</th><th>STATUS</th><th>UPDATED</th><th></th></tr></thead><tbody id="notice-table"></tbody></table></div><div class="table-empty hidden" id="notice-empty"><p>No notices have been created.</p></div></section>
+      </div>
+    </main>
+  </div>
+  <div id="modal-root"></div><div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="../js/app.js"></script><script src="../js/pages/admin-notices.js"></script>
+</body>
+</html>

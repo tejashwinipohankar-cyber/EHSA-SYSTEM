@@ -1,0 +1,92 @@
+@media (max-width: 1120px) {
+  .page-content { padding-right: 26px; padding-left: 26px; }
+  .topbar { padding-right: 26px; padding-left: 26px; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1.25fr) minmax(275px, .9fr); }
+  .metrics-grid { gap: 10px; }
+  .metric-card { padding-right: 13px; padding-left: 13px; }
+}
+
+@media (max-width: 920px) {
+  .sidebar { width: 225px; transform: translateX(-100%); transition: transform .22s ease; }
+  body.sidebar-open .sidebar { transform: translateX(0); }
+  .sidebar-scrim { position: fixed; z-index: 19; inset: 0; display: none; background: rgba(11,23,39,.42); }
+  body.sidebar-open .sidebar-scrim { display: block; }
+  .main-area { margin-left: 0; }
+  .menu-toggle { display: grid; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .9fr); }
+}
+
+@media (max-width: 700px) {
+  .topbar { height: 60px; padding: 0 17px; }
+  .topbar-right > .button { width: 34px; min-width: 34px; padding: 0; font-size: 0; }
+  .topbar-right > .button i { font-size: 12px; }
+  .page-content { padding: 24px 17px 18px; }
+  .page-heading { align-items: flex-start; margin-bottom: 18px; }
+  .page-heading h1 { font-size: 20px; }
+  .page-heading > .button { flex: 0 0 auto; }
+  .page-heading > div > .muted { max-width: 380px; line-height: 1.5; }
+  .student-import-mapping-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-import-footer { align-items: flex-start; flex-direction: column; }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compact-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .recent-panel, .schedule-panel, .utilization-panel, .quick-panel { min-height: unset; }
+  .table-toolbar { align-items: flex-start; flex-direction: column; }
+  .toolbar-controls { width: 100%; }
+  .search-box { flex: 1; }
+  .table-toolbar > .search-box { width: 100%; }
+  .report-grid { grid-template-columns: 1fr; }
+  .seating-layout { grid-template-columns: 1fr; }
+  .pairing-group-row { grid-template-columns: 1fr 1fr; }
+  .pairing-priority { grid-column: 1 / -1; }
+  .filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar-date, .topbar-separator, .topbar-user > div:not(.avatar), .topbar-user > i { display: none; }
+  .topbar-right { gap: 9px; }
+  .login-layout { grid-template-columns: 1fr; }
+  .login-brand { display: none; }
+  .login-mobile-brand { display: flex; }
+  .login-form-side { min-height: 100vh; padding: 30px 24px; }
+  .login-form-wrap { max-width: 410px; }
+  .login-form-wrap h2 { font-size: 23px; }
+  .footer-right { display: none; }
+  .page-footer { flex-wrap: wrap; line-height: 1.6; }
+}
+
+@media (max-width: 460px) {
+  .page-content { padding-right: 13px; padding-left: 13px; }
+  .topbar { padding-right: 13px; padding-left: 13px; }
+  .breadcrumb { font-size: 9px; }
+  .page-heading { flex-direction: column; gap: 13px; }
+  .page-heading > .button, .heading-actions { width: 100%; }
+  .heading-actions .button { flex: 1; }
+  .student-import-mapping-grid { grid-template-columns: 1fr; }
+  .metrics-grid, .compact-metrics { gap: 9px; }
+  .metric-card { min-height: 126px; padding: 13px; }
+  .compact-metrics .metric-card { min-height: 104px; }
+  .metric-value { font-size: 22px; }
+  .panel { padding: 15px 13px 12px; }
+  .toolbar-controls { flex-wrap: wrap; }
+  .toolbar-controls .search-box { flex: 1 1 100%; }
+  .toolbar-controls select { flex: 1; }
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-form .button { width: 100%; }
+  .modal-form { grid-template-columns: 1fr; padding-right: 17px; padding-left: 17px; }
+  .modal-form .full-span { grid-column: auto; }
+  .modal-header { padding-right: 17px; padding-left: 17px; }
+  .report-card { grid-template-columns: 36px 1fr; gap: 9px; }
+  .report-icon { width: 34px; height: 34px; }
+  .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  .schedule-item { grid-template-columns: 38px 1fr auto; gap: 7px; }
+  .seat-row { gap: 4px; }
+  .seat { width: 34px; height: 31px; }
+  .screen-label { margin-bottom: 17px; }
+  .login-form-side { padding: 25px 20px; }
+}
+
+@media print {
+  .sidebar, .topbar, .page-heading .button, .heading-actions, .seating-controls, .page-footer, .toast-root { display: none !important; }
+  .main-area { margin: 0; }
+  .page-content { max-width: none; padding: 0; }
+  .panel, .metric-card { box-shadow: none; break-inside: avoid; }
+  body { background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
