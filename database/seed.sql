@@ -1,0 +1,2 @@
+-- Seed data is intentionally empty in Phase 1.
+-- Add controlled administrator/student records only after authentication is implemented.
